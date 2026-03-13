@@ -1,4 +1,4 @@
-package com.ms.batch.config;
+package com.ms.batch.config.import_csv;
 
 import lombok.Getter;
 import lombok.Setter;

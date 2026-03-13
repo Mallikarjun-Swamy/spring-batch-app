@@ -17,7 +17,7 @@ public class UploadController {
     public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file)  {
 
         try {
-            uploadService.handleUpload(file);  // call service method to handle file upload
+            uploadService.upload(file);  // call service method to handle file upload
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

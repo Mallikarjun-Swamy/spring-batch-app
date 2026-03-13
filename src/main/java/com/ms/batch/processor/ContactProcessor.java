@@ -4,6 +4,8 @@ import com.ms.batch.dto.ContactRowDto;
 import com.ms.model.Person;
 import org.springframework.batch.infrastructure.item.ItemProcessor;
 
+import java.time.LocalDateTime;
+
 public class ContactProcessor implements ItemProcessor<ContactRowDto, Person> {
 
     @Override
@@ -11,11 +13,7 @@ public class ContactProcessor implements ItemProcessor<ContactRowDto, Person> {
         // Skip empty rows
         if (dto.getFirstName() == null && dto.getLastName() == null) return null;
 
-        // Logic: Calculate Full Name and Uppercase it
-        String rawName = (dto.getFullName() == null || dto.getFullName().isBlank())
-                ? (dto.getFirstName() + " " + dto.getLastName())
-                : dto.getFullName();
-        System.out.println(Thread.currentThread().getName() + " is processing: " + dto.getEmailAddress());
+        //System.out.println(Thread.currentThread().getName() + " is processing: " + dto.getEmailAddress());
 
         return Person.builder()
                 .businessCategory(dto.getBusinessCategory())
@@ -24,7 +22,7 @@ public class ContactProcessor implements ItemProcessor<ContactRowDto, Person> {
                 .jobTitle(dto.getJobTitle())
                 .firstName(dto.getFirstName())
                 .lastName(dto.getLastName())
-                .fullName(rawName.trim().toUpperCase()) // The transformation
+                .fullName(dto.getFullName().toUpperCase()) // The transformation
                 .emailAddress(dto.getEmailAddress())
                 .phoneNumber(dto.getPhoneNumber())
                 .mailingAddress(dto.getMailingAddress())
@@ -32,6 +30,8 @@ public class ContactProcessor implements ItemProcessor<ContactRowDto, Person> {
                 .state(dto.getState())
                 .zipCode(dto.getZipCode())
                 .country(dto.getCountry())
+                .createdAt(LocalDateTime.now())
+                .updatedAt(LocalDateTime.now())
                 .build();
     }
 }

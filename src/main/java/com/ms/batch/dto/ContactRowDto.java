@@ -5,7 +5,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data // This generates getters, setters, equals, and toString
+import java.time.LocalDateTime;
+
+@Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -24,4 +26,6 @@ public class ContactRowDto {
     private String state;
     private String zipCode;
     private String country;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
